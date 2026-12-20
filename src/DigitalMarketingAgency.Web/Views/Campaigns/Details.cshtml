@@ -1,0 +1,89 @@
+@model CampaignDetailsViewModel
+@{
+    ViewData["Title"] = Model.Campaign.Name;
+    var p = Model.Campaign;
+}
+<div class="page-header d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+        <h1>@p.Name</h1>
+        <p class="text-muted mb-0"><span class="badge @BadgeHelper.For(p.Status)">@BadgeHelper.Label(p.Status)</span></p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-outline-primary">Edit</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-7">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h6 text-uppercase text-muted mb-3">Campaign</h2>
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Service</dt><dd class="col-sm-8">@p.ServiceName</dd>
+                <dt class="col-sm-4">Specialist</dt><dd class="col-sm-8">@(p.SpecialistName ?? "Unassigned")</dd>
+                <dt class="col-sm-4">Start date</dt><dd class="col-sm-8">@p.StartDate.ToString("dd.MM.yyyy")</dd>
+                <dt class="col-sm-4">Deadline</dt><dd class="col-sm-8">@p.Deadline.ToString("dd.MM.yyyy")</dd>
+                <dt class="col-sm-4">Budget</dt><dd class="col-sm-8">@p.Budget.ToString("N2")</dd>
+                <dt class="col-sm-4">Description</dt><dd class="col-sm-8">@(string.IsNullOrWhiteSpace(p.Description) ? "-" : p.Description)</dd>
+            </dl>
+        </div></div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h6 text-uppercase text-muted mb-3">Client</h2>
+            @if (Model.Client != null)
+            {
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Name</dt><dd class="col-sm-8">@Model.Client.FullName</dd>
+                    <dt class="col-sm-4">Company</dt><dd class="col-sm-8">@(Model.Client.CompanyName ?? "-")</dd>
+                    <dt class="col-sm-4">Email</dt><dd class="col-sm-8">@Model.Client.Email</dd>
+                    <dt class="col-sm-4">Phone</dt><dd class="col-sm-8">@(Model.Client.Phone ?? "-")</dd>
+                </dl>
+            }
+        </div></div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header bg-white fw-semibold">Tasks</div>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Title</th><th>Specialist</th><th>Due</th><th>Priority</th><th>Status</th></tr></thead>
+            <tbody>
+            @foreach (var t in Model.Tasks)
+            {
+                <tr>
+                    <td>@t.Title</td>
+                    <td>@(t.AssignedSpecialistName ?? "-")</td>
+                    <td>@t.DueDate.ToString("dd.MM.yyyy")</td>
+                    <td><span class="badge @BadgeHelper.For(t.Priority)">@t.Priority</span></td>
+                    <td><span class="badge @BadgeHelper.For(t.Status)">@BadgeHelper.Label(t.Status)</span></td>
+                </tr>
+            }
+            @if (!Model.Tasks.Any()) { <tr><td colspan="5" class="text-center text-muted py-3">No tasks.</td></tr> }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white fw-semibold">Invoices</div>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Number</th><th>Issued</th><th>Due</th><th class="text-end">Amount</th><th>Status</th></tr></thead>
+            <tbody>
+            @foreach (var i in Model.Invoices)
+            {
+                <tr>
+                    <td>@i.InvoiceNumber</td>
+                    <td>@i.IssueDate.ToString("dd.MM.yyyy")</td>
+                    <td>@i.DueDate.ToString("dd.MM.yyyy")</td>
+                    <td class="text-end">@i.Amount.ToString("N2")</td>
+                    <td><span class="badge @BadgeHelper.For(i.Status)">@i.Status</span></td>
+                </tr>
+            }
+            @if (!Model.Invoices.Any()) { <tr><td colspan="5" class="text-center text-muted py-3">No invoices.</td></tr> }
+            </tbody>
+        </table>
+    </div>
+</div>

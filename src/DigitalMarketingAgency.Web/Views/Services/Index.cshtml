@@ -1,0 +1,47 @@
+@model List<ServiceViewModel>
+@{
+    ViewData["Title"] = "Services";
+    var search = ViewData["Search"] as string;
+}
+<div class="page-header d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div><h1>Services</h1><p class="text-muted mb-0">Services offered by the agency.</p></div>
+    <a asp-action="Create" class="btn btn-primary">+ New service</a>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-2">
+            <div class="col-md-8"><input name="search" value="@search" class="form-control" placeholder="Search services" /></div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-outline-primary">Filter</button>
+                <a asp-action="Index" class="btn btn-link">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Name</th><th>Description</th><th>Base price</th><th>Active</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><strong>@item.Name</strong></td><td>@(item.Description ?? "-")</td><td>@item.BasePrice.ToString("N2")</td><td>@if (item.IsActive) { <span class="badge text-bg-success">Active</span> } else { <span class="badge text-bg-secondary">Inactive</span> }</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        <button type="button" class="btn btn-sm btn-outline-danger btn-delete" data-id="@item.Id" data-name="@item.Name">Delete</button>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr><td colspan="5" class="text-center text-muted py-4">No records found.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<partial name="_DeleteModal" model='"service"' />

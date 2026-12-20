@@ -1,0 +1,57 @@
+@model List<CampaignViewModel>
+@{
+    ViewData["Title"] = "Campaigns";
+    var search = ViewData["Search"] as string;
+    var status = ViewData["Status"] as string;
+}
+<div class="page-header d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div><h1>Campaigns</h1><p class="text-muted mb-0">All marketing campaigns.</p></div>
+    <a asp-action="Create" class="btn btn-primary">+ New campaign</a>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-2">
+            <div class="col-md-5"><input name="search" value="@search" class="form-control" placeholder="Search by campaign, client or specialist" /></div>
+            <div class="col-md-3">
+                <select name="status" class="form-select">
+                    <option value="">All statuses</option>
+                    @foreach (var s in Enum.GetValues<CampaignStatus>())
+                    {
+                        <option value="@s" selected="@(status == s.ToString())">@BadgeHelper.Label(s)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-outline-primary">Filter</button>
+                <a asp-action="Index" class="btn btn-link">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Campaign</th><th>Client</th><th>Specialist</th><th>Deadline</th><th>Budget</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><a asp-action="Details" asp-route-id="@item.Id"><strong>@item.Name</strong></a></td><td>@item.ClientName</td><td>@(item.SpecialistName ?? "-")</td><td>@item.Deadline.ToString("dd.MM.yyyy")</td><td>@item.Budget.ToString("N2")</td><td><span class="badge @BadgeHelper.For(item.Status)">@BadgeHelper.Label(item.Status)</span></td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Details</a> <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        <button type="button" class="btn btn-sm btn-outline-danger btn-delete" data-id="@item.Id" data-name="@item.Name">Delete</button>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr><td colspan="7" class="text-center text-muted py-4">No records found.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<partial name="_DeleteModal" model='"campaign"' />

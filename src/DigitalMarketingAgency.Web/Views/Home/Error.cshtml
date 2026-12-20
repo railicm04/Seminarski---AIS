@@ -1,0 +1,19 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+    var message = Model.Code switch
+    {
+        404 => "The page you are looking for does not exist.",
+        403 => "You do not have permission to open this page.",
+        _ => "Something went wrong while processing your request."
+    };
+}
+<div class="text-center py-5">
+    <h1 class="display-5">@(Model.Code?.ToString() ?? "Error")</h1>
+    <p class="text-muted">@message</p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Back to start</a>
+    @if (!string.IsNullOrEmpty(Model.RequestId))
+    {
+        <p class="small text-muted mt-4">Request ID: @Model.RequestId</p>
+    }
+</div>

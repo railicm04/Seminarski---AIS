@@ -1,0 +1,40 @@
+@model TaskViewModel
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+<input type="hidden" asp-for="Id" />
+<div class="row g-3">
+        <div class="col-12">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="CampaignId" class="form-label"></label>
+            <select asp-for="CampaignId" asp-items="Model.CampaignOptions" class="form-select"><option value="0">-- Select campaign --</option></select>
+            <span asp-validation-for="CampaignId" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="AssignedSpecialistId" class="form-label"></label>
+            <select asp-for="AssignedSpecialistId" asp-items="Model.SpecialistOptions" class="form-select"><option value="">-- Unassigned --</option></select>
+            <span asp-validation-for="AssignedSpecialistId" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="DueDate" class="form-label"></label>
+            <input asp-for="DueDate" type="date" class="form-control" />
+            <span asp-validation-for="DueDate" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Priority" class="form-label"></label>
+            <select asp-for="Priority" asp-items="Html.GetEnumSelectList<TaskPriority>()" class="form-select"></select>
+            <span asp-validation-for="Priority" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Status" class="form-label"></label>
+            <select asp-for="Status" asp-items="Html.GetEnumSelectList<MarketingTaskStatus>()" class="form-select"></select>
+            <span asp-validation-for="Status" class="text-danger small"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" rows="3" class="form-control"></textarea>
+            <span asp-validation-for="Description" class="text-danger small"></span>
+        </div>
+</div>

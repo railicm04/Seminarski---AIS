@@ -1,0 +1,42 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<div class="page-header"><div><h1>Dashboard</h1><p class="text-muted mb-0">A quick overview of the agency.</p></div></div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-4"><div class="card stat-card"><div class="card-body"><div class="stat-label">Total clients</div><div class="stat-value">@Model.TotalClients</div></div></div></div>
+    <div class="col-sm-6 col-xl-4"><div class="card stat-card"><div class="card-body"><div class="stat-label">Total campaigns</div><div class="stat-value">@Model.TotalCampaigns</div></div></div></div>
+    <div class="col-sm-6 col-xl-4"><div class="card stat-card"><div class="card-body"><div class="stat-label">Active campaigns</div><div class="stat-value">@Model.ActiveCampaigns</div><div class="stat-note">Status: In progress</div></div></div></div>
+    <div class="col-sm-6 col-xl-4"><div class="card stat-card"><div class="card-body"><div class="stat-label">Completed campaigns</div><div class="stat-value">@Model.CompletedCampaigns</div></div></div></div>
+    <div class="col-sm-6 col-xl-4"><div class="card stat-card"><div class="card-body"><div class="stat-label">Total specialists</div><div class="stat-value">@Model.TotalSpecialists</div></div></div></div>
+    <div class="col-sm-6 col-xl-4"><div class="card stat-card"><div class="card-body"><div class="stat-label">Outstanding invoices</div><div class="stat-value">@Model.OutstandingInvoices</div><div class="stat-note">@Model.OutstandingAmount.ToString("N2") unpaid, @Model.OverdueInvoices overdue</div></div></div></div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">Recent campaigns</span>
+        <a asp-controller="Campaigns" asp-action="Index" class="small">View all</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Campaign</th><th>Client</th><th>Specialist</th><th>Deadline</th><th>Status</th></tr></thead>
+            <tbody>
+            @foreach (var p in Model.RecentCampaigns)
+            {
+                <tr>
+                    <td><a asp-controller="Campaigns" asp-action="Details" asp-route-id="@p.Id">@p.Name</a></td>
+                    <td>@p.ClientName</td>
+                    <td>@(p.SpecialistName ?? "-")</td>
+                    <td>@p.Deadline.ToString("dd.MM.yyyy")</td>
+                    <td><span class="badge @BadgeHelper.For(p.Status)">@BadgeHelper.Label(p.Status)</span></td>
+                </tr>
+            }
+            @if (!Model.RecentCampaigns.Any())
+            {
+                <tr><td colspan="5" class="text-center text-muted py-4">No campaigns yet.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

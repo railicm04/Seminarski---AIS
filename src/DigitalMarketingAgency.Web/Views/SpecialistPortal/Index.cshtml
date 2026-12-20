@@ -1,0 +1,34 @@
+@model SpecialistPortalViewModel
+@{
+    ViewData["Title"] = "My work";
+    var open = Model.Tasks.Count(t => t.Status != MarketingTaskStatus.Completed);
+}
+<div class="page-header"><div><h1>My work</h1><p class="text-muted mb-0">Your assigned campaigns and tasks.</p></div></div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-4"><div class="card stat-card"><div class="card-body"><div class="stat-label">My campaigns</div><div class="stat-value">@Model.Campaigns.Count</div></div></div></div>
+    <div class="col-sm-4"><div class="card stat-card"><div class="card-body"><div class="stat-label">Open tasks</div><div class="stat-value">@open</div></div></div></div>
+    <div class="col-sm-4"><div class="card stat-card"><div class="card-body"><div class="stat-label">Completed tasks</div><div class="stat-value">@(Model.Tasks.Count - open)</div></div></div></div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white fw-semibold">Assigned campaigns</div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Campaign</th><th>Client</th><th>Service</th><th>Deadline</th><th>Status</th></tr></thead>
+            <tbody>
+            @foreach (var p in Model.Campaigns)
+            {
+                <tr>
+                    <td><a asp-action="Campaign" asp-route-id="@p.Id">@p.Name</a></td>
+                    <td>@p.ClientName</td>
+                    <td>@p.ServiceName</td>
+                    <td>@p.Deadline.ToString("dd.MM.yyyy")</td>
+                    <td><span class="badge @BadgeHelper.For(p.Status)">@BadgeHelper.Label(p.Status)</span></td>
+                </tr>
+            }
+            @if (!Model.Campaigns.Any()) { <tr><td colspan="5" class="text-center text-muted py-4">You have no assigned campaigns yet.</td></tr> }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,47 @@
+@model List<SpecialistViewModel>
+@{
+    ViewData["Title"] = "Specialists";
+    var search = ViewData["Search"] as string;
+}
+<div class="page-header d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div><h1>Specialists</h1><p class="text-muted mb-0">Agency specialists and their availability.</p></div>
+    <a asp-action="Create" class="btn btn-primary">+ New specialist</a>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-2">
+            <div class="col-md-8"><input name="search" value="@search" class="form-control" placeholder="Search by name, email or specialization" /></div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-outline-primary">Filter</button>
+                <a asp-action="Index" class="btn btn-link">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Name</th><th>Email</th><th>Specialization</th><th>Active</th><th>Account</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><strong>@item.FullName</strong></td><td>@item.Email</td><td>@(item.Specialization ?? "-")</td><td>@if (item.IsActive) { <span class="badge text-bg-success">Active</span> } else { <span class="badge text-bg-secondary">Inactive</span> }</td><td>@(item.HasAccount ? "Registered" : "-")</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        <button type="button" class="btn btn-sm btn-outline-danger btn-delete" data-id="@item.Id" data-name="@item.FullName">Delete</button>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr><td colspan="6" class="text-center text-muted py-4">No records found.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<partial name="_DeleteModal" model='"specialist"' />
